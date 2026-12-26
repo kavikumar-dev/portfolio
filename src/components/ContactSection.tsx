@@ -49,23 +49,25 @@ export function ContactSection({ onCopy, onShowToast }: ContactSectionProps) {
     setIsSending(true);
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${personal.email}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: '05934242-4b7d-44ef-8c69-18be48a95337',
           name: name.trim(),
           email: email.trim(),
           message: message.trim(),
-          _subject: `Portfolio Contact from ${name.trim()}`,
-          _template: 'table',
+          subject: `Portfolio Contact from ${name.trim()}`,
+          from_name: 'Kavikumar Portfolio',
         }),
       });
 
-      if (!response.ok) {
-        throw new Error('Failed to send message');
+      const data = (await response.json()) as { success?: boolean; message?: string };
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Failed to send message');
       }
 
       setSubmitted(true);
@@ -74,7 +76,7 @@ export function ContactSection({ onCopy, onShowToast }: ContactSectionProps) {
       setEmail('');
       setMessage('');
     } catch {
-      setError('Could not send right now. Please email me directly using the mailto link below.');
+      setError('Could not send right now. Please try again or reach out via email.');
     } finally {
       setIsSending(false);
     }
