@@ -6,6 +6,8 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsMatrix } from './components/SkillsMatrix';
+import { SpaceAstronaut } from './components/SpaceAstronaut';
+import { SpaceBackground } from './components/SpaceBackground';
 import { Toast, ToastMessage } from './components/Toast';
 import { ProjectCategory } from './data/portfolioData';
 
@@ -57,25 +59,30 @@ export function App() {
   );
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-900 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100">
-      <Navbar
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
-      />
+    <div className="relative min-h-screen bg-zinc-50 text-zinc-900 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100">
+      <SpaceBackground isDark={isDark} />
+      <SpaceAstronaut />
 
-      <main>
-        <Hero isDark={isDark} />
-        <SkillsMatrix />
-        <ProjectsSection
-          selectedCategory={projectCategory}
-          onSelectCategory={setProjectCategory}
+      <div className="relative z-10">
+        <Navbar
+          isDark={isDark}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
         />
-        <EngineeringJourney />
-        <ContactSection
-          onCopy={copyToClipboard}
-          onShowToast={(msg) => showToast(msg)}
-        />
-      </main>
+
+        <main>
+          <Hero isDark={isDark} />
+          <SkillsMatrix />
+          <ProjectsSection
+            selectedCategory={projectCategory}
+            onSelectCategory={setProjectCategory}
+          />
+          <EngineeringJourney />
+          <ContactSection
+            onCopy={copyToClipboard}
+            onShowToast={(msg) => showToast(msg)}
+          />
+        </main>
+      </div>
 
       <CommandPalette
         isOpen={commandOpen}
