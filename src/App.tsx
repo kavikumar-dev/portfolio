@@ -12,19 +12,13 @@ import { Toast, ToastMessage } from './components/Toast';
 import { ProjectCategory } from './data/portfolioData';
 
 export function App() {
-  const [isDark, setIsDark] = useState(true);
   const [commandOpen, setCommandOpen] = useState(false);
   const [projectCategory, setProjectCategory] = useState<ProjectCategory>('All');
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-  }, [isDark]);
+    document.documentElement.classList.add('dark');
+  }, []);
 
   // Global Ctrl+K / Cmd+K shortcut for Command Palette
   useEffect(() => {
@@ -59,18 +53,15 @@ export function App() {
   );
 
   return (
-    <div className="relative min-h-screen bg-zinc-50 text-zinc-900 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100">
-      <SpaceBackground isDark={isDark} />
+    <div className="relative min-h-screen bg-zinc-950 text-zinc-100">
+      <SpaceBackground />
       <SpaceAstronaut />
 
       <div className="relative z-10">
-        <Navbar
-          isDark={isDark}
-          onToggleTheme={() => setIsDark((prev) => !prev)}
-        />
+        <Navbar />
 
         <main>
-          <Hero isDark={isDark} />
+          <Hero />
           <SkillsMatrix />
           <ProjectsSection
             selectedCategory={projectCategory}

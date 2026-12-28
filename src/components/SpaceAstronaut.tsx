@@ -341,7 +341,7 @@ export function SpaceAstronaut() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -4, scale: 0.85 }}
               transition={{ duration: 0.2 }}
-              className="pointer-events-none absolute -top-9 whitespace-nowrap rounded-full border border-cyan-500/40 bg-zinc-900/90 px-2.5 py-1 font-mono text-[10px] font-medium text-cyan-300 shadow-lg backdrop-blur-md"
+              className="pointer-events-none absolute -top-9 whitespace-nowrap rounded-full border border-cyan-500/40 bg-white/95 px-2.5 py-1 font-mono text-[10px] font-medium text-cyan-700 shadow-lg backdrop-blur-md dark:bg-zinc-900/90 dark:text-cyan-300"
             >
               {message}
             </motion.div>
@@ -391,7 +391,7 @@ export function SpaceAstronaut() {
             height="78"
             viewBox="0 0 64 78"
             fill="none"
-            className="relative drop-shadow-[0_6px_14px_rgba(6,182,212,0.28)]"
+            className="relative drop-shadow-[0_6px_14px_rgba(14,116,144,0.34)] dark:drop-shadow-[0_6px_14px_rgba(6,182,212,0.28)]"
           >
             {/* Left-side thruster flame (fires when moving RIGHT) */}
             {thrusters.left && (

@@ -3,10 +3,6 @@ import { motion } from 'framer-motion';
 import { ArrowDownRight, Download, Github, Linkedin, Mail, User } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
-interface HeroProps {
-  isDark: boolean;
-}
-
 const heroContainer = {
   hidden: { opacity: 0 },
   visible: {
@@ -26,7 +22,7 @@ const heroItem = {
   },
 };
 
-export function Hero({ isDark }: HeroProps) {
+export function Hero() {
   const { personal } = portfolioData;
   const [roleIndex, setRoleIndex] = useState(0);
   const [imgError, setImgError] = useState(false);
@@ -41,9 +37,7 @@ export function Hero({ isDark }: HeroProps) {
   return (
     <section
       id="top"
-      className={`relative overflow-hidden border-b border-zinc-200/80 py-16 sm:py-24 dark:border-zinc-800/80 ${
-        isDark ? 'bg-dot-grid-dark' : 'bg-dot-grid-light'
-      }`}
+      className="bg-dot-grid-dark relative overflow-hidden border-b border-zinc-800/80 py-16 sm:py-24"
     >
 
       {/* Subtle floating ambient orbs */}

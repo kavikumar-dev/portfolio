@@ -1,11 +1,6 @@
 import { useState } from 'react';
-import { Download, Menu, Moon, Sun, Terminal, X } from 'lucide-react';
+import { Download, Menu, Terminal, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-
-interface NavbarProps {
-  isDark: boolean;
-  onToggleTheme: () => void;
-}
 
 const navLinks = [
   { label: 'Skills', href: '#skills' },
@@ -14,10 +9,7 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export function Navbar({
-  isDark,
-  onToggleTheme,
-}: NavbarProps) {
+export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -53,15 +45,6 @@ export function Navbar({
 
         {/* Actions */}
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-100/80 text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
-          >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
-
           <a
             href={portfolioData.personal.resumeUrl}
             download={portfolioData.personal.resumeFileName}

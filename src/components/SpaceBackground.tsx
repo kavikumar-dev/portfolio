@@ -1,9 +1,5 @@
 import { useEffect, useRef } from 'react';
 
-interface SpaceBackgroundProps {
-  isDark: boolean;
-}
-
 interface Star {
   x: number;
   y: number;
@@ -26,20 +22,14 @@ interface ShootingStar {
   maxLife: number;
 }
 
-const DARK_STAR_COLORS = [
+const STAR_COLORS = [
   '255, 255, 255',
   '226, 232, 240',
   '165, 243, 252', // subtle cyan
   '199, 210, 254', // subtle indigo
 ];
 
-const LIGHT_STAR_COLORS = [
-  '82, 82, 91',
-  '6, 182, 212',
-  '99, 102, 241',
-];
-
-export function SpaceBackground({ isDark }: SpaceBackgroundProps) {
+export function SpaceBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -63,19 +53,17 @@ export function SpaceBackground({ isDark }: SpaceBackgroundProps) {
 
     let nextShootTime = performance.now() + getRandomDelay();
 
-    const palette = isDark ? DARK_STAR_COLORS : LIGHT_STAR_COLORS;
-
     const createStars = () => {
       const count = Math.min(180, Math.floor((width * height) / 9000));
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
         radius: Math.random() * 1.45 + 0.35,
-        baseAlpha: isDark ? Math.random() * 0.65 + 0.25 : Math.random() * 0.22 + 0.08,
+        baseAlpha: Math.random() * 0.65 + 0.25,
         twinkleSpeed: Math.random() * 0.0022 + 0.0008,
         twinkleOffset: Math.random() * Math.PI * 2,
         driftSpeed: Math.random() * 0.06 + 0.015,
-        color: palette[Math.floor(Math.random() * palette.length)],
+        color: STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)],
       }));
     };
 
@@ -92,29 +80,24 @@ export function SpaceBackground({ isDark }: SpaceBackgroundProps) {
     };
 
     const spawnShootingStar = () => {
-      // Pick a random edge to enter from and aim across the viewport
       const edge = Math.floor(Math.random() * 4);
       let x = 0;
       let y = 0;
       let angle = 0;
 
       if (edge === 0) {
-        // From top edge heading downward (left or right)
         x = Math.random() * width;
         y = -20;
         angle = Math.PI * (0.2 + Math.random() * 0.6);
       } else if (edge === 1) {
-        // From right edge heading leftward
         x = width + 20;
         y = Math.random() * height;
         angle = Math.PI * (0.7 + Math.random() * 0.6);
       } else if (edge === 2) {
-        // From bottom edge heading upward
         x = Math.random() * width;
         y = height + 20;
         angle = -Math.PI * (0.2 + Math.random() * 0.6);
       } else {
-        // From left edge heading rightward
         x = -20;
         y = Math.random() * height;
         angle = (Math.random() * 0.6 - 0.3) * Math.PI;
@@ -126,7 +109,7 @@ export function SpaceBackground({ isDark }: SpaceBackgroundProps) {
         length: Math.random() * 120 + 70,
         speed: Math.random() * 10 + 6.5,
         angle,
-        opacity: isDark ? 0.78 : 0.32,
+        opacity: 0.78,
         life: 0,
         maxLife: 45 + Math.random() * 35,
       });
@@ -152,8 +135,7 @@ export function SpaceBackground({ isDark }: SpaceBackgroundProps) {
         ctx.fillStyle = `rgba(${star.color}, ${alpha.toFixed(3)})`;
         ctx.fill();
 
-        // Faint glow halo for slightly larger stars
-        if (isDark && star.radius > 1.35) {
+        if (star.radius > 1.35) {
           ctx.beginPath();
           ctx.arc(star.x, star.y, star.radius * 2.4, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(${star.color}, ${(alpha * 0.14).toFixed(3)})`;
@@ -161,7 +143,7 @@ export function SpaceBackground({ isDark }: SpaceBackgroundProps) {
         }
       }
 
-      // Occasional shooting stars with randomized intervals
+      // Occasional shooting stars with randomized directions & intervals
       if (time >= nextShootTime) {
         spawnShootingStar();
         nextShootTime = time + getRandomDelay();
@@ -181,9 +163,8 @@ export function SpaceBackground({ isDark }: SpaceBackgroundProps) {
         const tailY = s.y - Math.sin(s.angle) * s.length;
 
         const gradient = ctx.createLinearGradient(s.x, s.y, tailX, tailY);
-        const rgb = isDark ? '165, 243, 252' : '6, 182, 212';
-        gradient.addColorStop(0, `rgba(${rgb}, ${alpha.toFixed(3)})`);
-        gradient.addColorStop(1, `rgba(${rgb}, 0)`);
+        gradient.addColorStop(0, `rgba(165, 243, 252, ${alpha.toFixed(3)})`);
+        gradient.addColorStop(1, 'rgba(165, 243, 252, 0)');
 
         ctx.beginPath();
         ctx.moveTo(s.x, s.y);
@@ -204,14 +185,14 @@ export function SpaceBackground({ isDark }: SpaceBackgroundProps) {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', resize);
     };
-  }, [isDark]);
+  }, []);
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       {/* Subtle deep-space nebula wisps */}
-      <div className="absolute -top-40 left-1/4 h-[34rem] w-[34rem] rounded-full bg-cyan-500/[0.045] blur-3xl dark:bg-cyan-500/[0.07]" />
-      <div className="absolute top-1/3 -right-32 h-[32rem] w-[32rem] rounded-full bg-indigo-500/[0.045] blur-3xl dark:bg-indigo-500/[0.08]" />
-      <div className="absolute -bottom-40 left-1/3 h-[30rem] w-[30rem] rounded-full bg-emerald-500/[0.035] blur-3xl dark:bg-emerald-500/[0.055]" />
+      <div className="absolute -top-40 left-1/4 h-[34rem] w-[34rem] rounded-full bg-cyan-500/[0.07] blur-3xl" />
+      <div className="absolute top-1/3 -right-32 h-[32rem] w-[32rem] rounded-full bg-indigo-500/[0.08] blur-3xl" />
+      <div className="absolute -bottom-40 left-1/3 h-[30rem] w-[30rem] rounded-full bg-emerald-500/[0.055] blur-3xl" />
       <canvas ref={canvasRef} className="block h-full w-full" />
     </div>
   );
