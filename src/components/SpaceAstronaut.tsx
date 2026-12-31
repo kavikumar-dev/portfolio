@@ -214,11 +214,11 @@ export function SpaceAstronaut() {
       }
 
       // Flip if too close to either viewport edge
-      if (e.clientX < 130) sideRef.current = 'right';
-      if (e.clientX > vw - 150) sideRef.current = 'left';
+      if (e.clientX < 185) sideRef.current = 'right';
+      if (e.clientX > vw - 195) sideRef.current = 'left';
 
-      const offsetX = sideRef.current === 'left' ? -104 : 48;
-      const offsetY = e.clientY < 130 ? 48 : -64;
+      const offsetX = sideRef.current === 'left' ? -160 : 98;
+      const offsetY = e.clientY < 160 ? 80 : -100;
       const clampedX = Math.max(24, Math.min(vw - 88, e.clientX + offsetX));
       const clampedY = Math.max(76, Math.min(vh - 96, e.clientY + offsetY));
 

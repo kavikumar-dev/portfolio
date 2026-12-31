@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, BookOpen, ExternalLink, FolderGit2, Github } from 'lucide-react';
+import { ArrowUpRight, BookOpen, ExternalLink, FolderGit2, Github, Image as ImageIcon } from 'lucide-react';
 import { portfolioData, Project, ProjectCategory } from '../data/portfolioData';
 import { ProjectCaseStudyModal } from './ProjectCaseStudyModal';
 
@@ -20,6 +20,40 @@ const accentBorderMap = {
   emerald: 'hover:border-emerald-500/50',
   indigo: 'hover:border-indigo-500/50',
 };
+
+const accentThumbGradientMap = {
+  cyan: 'from-cyan-500/20 via-zinc-900 to-indigo-500/20',
+  emerald: 'from-emerald-500/20 via-zinc-900 to-cyan-500/20',
+  indigo: 'from-indigo-500/20 via-zinc-900 to-cyan-500/20',
+};
+
+function ProjectThumbnail({ project }: { project: Project }) {
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <div
+      className={`relative mb-2.5 aspect-video w-full overflow-hidden rounded-lg border border-zinc-800 bg-gradient-to-br ${accentThumbGradientMap[project.accentColor]}`}
+    >
+      {project.thumbnailUrl && !imgError ? (
+        <img
+          src={project.thumbnailUrl}
+          alt={`${project.title} preview`}
+          onError={() => setImgError(true)}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      ) : (
+        <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 p-3 text-center">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700/80 bg-zinc-950/70 text-cyan-400">
+            <ImageIcon className="h-4 w-4" />
+          </div>
+          <span className="font-mono text-[10px] text-zinc-400">
+            <span className="text-zinc-200">public/projects/{project.id}.png</span>
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function ProjectsSection({
   selectedCategory,
@@ -62,7 +96,7 @@ export function ProjectsSection({
                 className={`rounded-xl border px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
                   active
                     ? 'border-cyan-500/50 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300'
-                    : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200'
+                    : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200'
                 }`}
               >
                 {category}
@@ -72,7 +106,7 @@ export function ProjectsSection({
         </div>
 
         {/* Projects Grid */}
-        <div className="mt-8 flex flex-wrap justify-center gap-6">
+        <div className="mt-8 flex flex-wrap justify-center gap-5">
           {filteredProjects.map((project, idx) => (
             <motion.article
               key={project.id}
@@ -81,30 +115,33 @@ export function ProjectsSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.3, delay: idx * 0.05 }}
-              className={`group flex w-full flex-col justify-between rounded-2xl border border-zinc-200 bg-white/85 p-6 backdrop-blur-sm transition-all hover:-translate-y-1 hover:shadow-xl md:w-[calc(50%-0.75rem)] dark:border-zinc-800 dark:bg-zinc-900/50 ${accentBorderMap[project.accentColor]}`}
+              className={`group flex w-full flex-col justify-between rounded-2xl border border-zinc-200 bg-white/85 p-3.5 backdrop-blur-md transition-all hover:-translate-y-1 hover:shadow-xl md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.875rem)] dark:border-zinc-800 dark:bg-zinc-900/90 ${accentBorderMap[project.accentColor]}`}
             >
               <div>
+                {/* Project Thumbnail */}
+                <ProjectThumbnail project={project} />
+
                 {/* Title & Summary */}
                 <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-zinc-900 group-hover:text-cyan-600 dark:text-zinc-50 dark:group-hover:text-cyan-400">
+                  <div className="min-w-0">
+                    <h3 className="truncate font-display text-base font-bold text-zinc-900 group-hover:text-cyan-600 dark:text-zinc-50 dark:group-hover:text-cyan-400">
                       {project.title}
                     </h3>
-                    <p className="mt-0.5 font-mono text-xs text-zinc-500">{project.tagline}</p>
+                    <p className="mt-0.5 truncate font-mono text-[10px] text-zinc-500">{project.tagline}</p>
                   </div>
-                  <span className="font-mono text-xs text-zinc-400">{project.year}</span>
+                  <span className="shrink-0 font-mono text-[10px] text-zinc-400">{project.year}</span>
                 </div>
 
-                <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                <p className="mt-1.5 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
                   {project.summary}
                 </p>
 
                 {/* Metrics Strip */}
-                <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl border border-zinc-200/70 bg-zinc-50/70 p-2.5 dark:border-zinc-800/80 dark:bg-zinc-950/50">
+                <div className="mt-2.5 grid grid-cols-3 gap-1.5 rounded-lg border border-zinc-200/70 bg-zinc-50/70 p-1.5 dark:border-zinc-800 dark:bg-zinc-950/85">
                   {project.metrics.map((m) => (
                     <div key={m.label}>
-                      <div className="font-mono text-[10px] text-zinc-500">{m.label}</div>
-                      <div className="font-mono text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+                      <div className="truncate font-mono text-[9px] text-zinc-500">{m.label}</div>
+                      <div className="truncate font-mono text-[10px] font-semibold text-zinc-800 dark:text-zinc-200">
                         {m.value}
                       </div>
                     </div>
@@ -112,11 +149,11 @@ export function ProjectsSection({
                 </div>
 
                 {/* Tech Stack Pills */}
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className="mt-2.5 flex flex-wrap gap-1">
                   {project.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-zinc-200 bg-zinc-100/80 px-2.5 py-1 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                      className="rounded-md border border-zinc-200 bg-zinc-100/80 px-1.5 py-0.5 font-mono text-[9px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
                     >
                       {tech}
                     </span>
@@ -125,26 +162,26 @@ export function ProjectsSection({
               </div>
 
               {/* Action Bar */}
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200/80 pt-4 dark:border-zinc-800/80">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/80 pt-2.5 dark:border-zinc-800/80">
                 <button
                   type="button"
                   onClick={() => setActiveProject(project)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-cyan-500 hover:text-zinc-950 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-cyan-400"
+                  className="inline-flex items-center gap-1 rounded-lg bg-zinc-900 px-2.5 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-cyan-500 hover:text-zinc-950 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-cyan-400"
                 >
-                  <BookOpen className="h-3.5 w-3.5" />
-                  Architecture &amp; Case Study
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <BookOpen className="h-3 w-3" />
+                  Case Study
+                  <ArrowUpRight className="h-3 w-3" />
                 </button>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${project.title} GitHub repository`}
-                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
                   >
-                    <Github className="h-3.5 w-3.5" />
+                    <Github className="h-3 w-3" />
                     Code
                   </a>
                   {project.liveUrl && (
@@ -153,7 +190,7 @@ export function ProjectsSection({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${project.title} live demo`}
-                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-cyan-500/40 hover:text-cyan-600 dark:border-zinc-800 dark:text-zinc-300 dark:hover:text-cyan-400"
+                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-cyan-500/40 hover:text-cyan-600 dark:border-zinc-800 dark:text-zinc-300 dark:hover:text-cyan-400"
                     >
                       Demo
                       <ExternalLink className="h-3 w-3" />

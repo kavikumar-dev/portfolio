@@ -60,7 +60,7 @@ export function Hero() {
           variants={heroContainer}
           initial="hidden"
           animate="visible"
-          className="min-w-0 lg:col-span-7"
+          className="min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900/90 p-6 shadow-xl backdrop-blur-md sm:p-8 lg:col-span-7"
         >
           {/* Name & Dynamic Role */}
           <motion.h1
@@ -114,7 +114,7 @@ export function Hero() {
               download={personal.resumeFileName}
               whileHover={{ y: -2, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white/80 px-5 py-3 text-sm font-semibold text-zinc-900 backdrop-blur-sm transition-colors hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-100 dark:hover:border-zinc-600"
+              className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-950/90 px-5 py-3 text-sm font-semibold text-zinc-100 transition-colors hover:border-zinc-500"
             >
               <Download className="h-4 w-4 text-cyan-500" />
               <span>Download Resume</span>
@@ -124,7 +124,7 @@ export function Hero() {
               href={`mailto:${personal.email}`}
               whileHover={{ y: -2, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-100/80 px-4 py-3 font-mono text-xs font-medium text-zinc-700 transition-colors hover:border-cyan-500/40 hover:text-cyan-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300 dark:hover:text-cyan-400"
+              className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-950/90 px-4 py-3 font-mono text-xs font-medium text-zinc-300 transition-colors hover:border-cyan-500/40 hover:text-cyan-400"
             >
               <Mail className="h-3.5 w-3.5 text-cyan-500" />
               <span>{personal.email}</span>

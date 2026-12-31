@@ -51,7 +51,7 @@ export function EngineeringJourney() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.3, delay: idx * 0.06 }}
-                  className="relative rounded-2xl border border-zinc-200 bg-white/80 p-5 dark:border-zinc-800 dark:bg-zinc-900/50"
+                  className="relative rounded-2xl border border-zinc-200 bg-white/80 p-5 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/90"
                 >
                   <span className="absolute -left-[25px] top-5 flex h-6 w-6 items-center justify-center rounded-full border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-950">
                     {iconByType[item.type]}
@@ -103,7 +103,7 @@ export function EngineeringJourney() {
                   href={profile.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group flex items-center justify-between gap-3 rounded-2xl border bg-white/80 p-5 transition-all hover:-translate-y-0.5 dark:bg-zinc-900/50 ${accentCardMap[profile.accent]}`}
+                  className={`group flex items-center justify-between gap-3 rounded-2xl border bg-white/80 p-5 backdrop-blur-md transition-all hover:-translate-y-0.5 dark:bg-zinc-900/90 ${accentCardMap[profile.accent]}`}
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">

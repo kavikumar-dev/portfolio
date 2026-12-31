@@ -144,7 +144,7 @@ export function ContactSection({ onCopy, onShowToast }: ContactSectionProps) {
                       href={ch.href}
                       target={ch.external ? '_blank' : undefined}
                       rel={ch.external ? 'noopener noreferrer' : undefined}
-                      className="group flex items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white/80 px-4 py-3 transition-colors hover:border-cyan-500/40 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-cyan-500/40"
+                      className="group flex items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white/80 px-4 py-3 backdrop-blur-md transition-colors hover:border-cyan-500/40 dark:border-zinc-800 dark:bg-zinc-900/90 dark:hover:border-cyan-500/40"
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950">
@@ -165,7 +165,7 @@ export function ContactSection({ onCopy, onShowToast }: ContactSectionProps) {
                   ) : (
                     <div
                       key={ch.key}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white/80 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/50"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white/80 px-4 py-3 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/90"
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950">
@@ -207,7 +207,7 @@ export function ContactSection({ onCopy, onShowToast }: ContactSectionProps) {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="rounded-2xl border border-zinc-200 bg-white/85 p-6 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/50"
+                className="rounded-2xl border border-zinc-200 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/90"
               >
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>

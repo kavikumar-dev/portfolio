@@ -56,6 +56,7 @@ export interface Project {
   techStack: string[];
   liveUrl?: string;
   githubUrl: string;
+  thumbnailUrl?: string;
   accentColor: 'cyan' | 'emerald' | 'indigo';
   metrics: { label: string; value: string }[];
   caseStudy: {
@@ -189,10 +190,11 @@ export const portfolioData: {
       roleBadge: 'Solo Full-Stack Build',
       year: '2026',
       summary:
-        'A full-stack MERN platform bridging the gap between final-year students and verified alumni for 1:1 mentorship, internship leads, and structured job referrals.',
+        'MERN platform connecting students with alumni for mentorship, internships, and job referrals.',
       techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT Auth', 'Tailwind CSS'],
       liveUrl: 'https://alumniconnect-demo.vercel.app',
       githubUrl: 'https://github.com/kavikumar-dev/alumniconnect',
+      thumbnailUrl: './projects/alumniconnect.jpg',
       accentColor: 'cyan',
       metrics: [
         { label: 'Architecture', value: 'MERN + RBAC' },
@@ -252,9 +254,10 @@ export const portfolioData: {
       roleBadge: 'UI & Frontend Lead',
       year: '2026',
       summary:
-        'A Kotlin-based Android safety companion featuring one-tap SOS alerts, live GPS location sharing, Guardian Mode travel tracking, and community-reported safety flags.',
+        'Kotlin Android safety app with one-tap SOS alerts, live GPS tracking, and safety flags.',
       techStack: ['Kotlin', 'Android SDK', 'Jetpack / XML UI', 'Material 3', 'Fused Location API'],
       githubUrl: 'https://github.com/kavikumar-dev/shield-her',
+      thumbnailUrl: './projects/shield-her.jpg',
       accentColor: 'emerald',
       metrics: [
         { label: 'Platform', value: 'Android (Kotlin)' },
@@ -314,10 +317,11 @@ export const portfolioData: {
       roleBadge: 'Full-Stack Engineer',
       year: '2025',
       summary:
-        'A browser-based collaborative coding pad built for mock technical interviews, featuring shareable room URLs, language presets, and synced problem prompts.',
+        'Real-time browser coding pad for mock interviews with shareable rooms and language presets.',
       techStack: ['React.js', 'TypeScript', 'Node.js', 'Tailwind CSS', 'Vite'],
       liveUrl: 'https://codesync-pad-demo.vercel.app',
       githubUrl: 'https://github.com/kavikumar-dev/codesync-workspace',
+      thumbnailUrl: './projects/codesync-pad.jpg',
       accentColor: 'cyan',
       metrics: [
         { label: 'Sync Mode', value: 'Room-Based' },

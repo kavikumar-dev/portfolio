@@ -44,7 +44,7 @@ export function SkillsMatrix() {
                 className={`rounded-xl border px-4 py-2 text-sm font-medium transition-all ${
                   isSelected
                     ? 'border-cyan-500/50 bg-cyan-500/10 text-cyan-700 shadow-sm dark:text-cyan-300'
-                    : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200'
+                    : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200'
                 }`}
               >
                 {cat.label}
@@ -59,13 +59,13 @@ export function SkillsMatrix() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
-          className="mt-6 rounded-2xl border border-zinc-200 bg-white/80 p-6 backdrop-blur-sm sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/50"
+          className="mt-6 rounded-2xl border border-zinc-200 bg-white/80 p-6 backdrop-blur-md sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/90"
         >
           <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {activeCategory.skills.map((skill) => (
               <div
                 key={skill.name}
-                className="group rounded-xl border border-zinc-200/80 bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-cyan-500/40 dark:border-zinc-800/80 dark:bg-zinc-950/50 dark:hover:border-cyan-500/40"
+                className="group rounded-xl border border-zinc-200/80 bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-cyan-500/40 dark:border-zinc-800 dark:bg-zinc-950/85 dark:hover:border-cyan-500/40"
               >
                 <div className="flex items-center gap-2.5">
                   <SkillIcon name={skill.name} />
